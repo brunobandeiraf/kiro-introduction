@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Kiro - Test</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #1a202c;
+      font-family: monospace;
+      color: white;
+    }
+    #test-results {
+      max-width: 800px;
+      padding: 20px;
+    }
+    .test-item {
+      margin: 10px 0;
+      padding: 10px;
+      background: #2d3748;
+      border-radius: 4px;
+    }
+    .pass { color: #48bb78; }
+    .fail { color: #f56565; }
+    .warn { color: #ed8936; }
+  </style>
+</head>
+<body>
+  <div id="test-results">
+    <h1>Flappy Kiro - Module Test</h1>
+    <div id="results"></div>
+  </div>
+
+  <script type="module">
+    const results = document.getElementById('results');
+    
+    function addResult(name, status, message) {
+      const div = document.createElement('div');
+      div.className = `test-item ${status}`;
+      div.innerHTML = `<strong>${name}:</strong> ${message}`;
+      results.appendChild(div);
+    }
+    
+    async function runTests() {
+      // Test 1: EventBus
+      try {
+        const { EventBus } = await import('./src/event-bus.js');
+        const bus = new EventBus();
+        let called = false;
+        bus.on('test', () => { called = true; });
+        bus.emit('test');
+        addResult('EventBus', called ? 'pass' : 'fail', 
+          called ? 'Event system working' : 'Event not triggered');
+      } catch (e) {
+        addResult('EventBus', 'fail', e.message);
+      }
+      
+      // Test 2: CollisionDetector
+      try {
+        const { CollisionDetector } = await import('./src/collision-detector.js');
+        const circle = { x: 50, y: 50, radius: 20 };
+        const rect = { x: 40, y: 40, width: 30, height: 30 };
+        const collision = CollisionDetector.checkCircleRectCollision(circle, rect);
+        addResult('CollisionDetector', collision ? 'pass' : 'fail',
+          collision ? 'Collision detection working' : 'Collision not detected');
+      } catch (e) {
+        addResult('CollisionDetector', 'fail', e.message);
+      }
+      
+      // Test 3: StateManager
+      try {
+        const { StateManager } = await import('./src/state-manager.js');
+        const { EventBus } = await import('./src/event-bus.js');
+        const bus = new EventBus();
+        const sm = new StateManager(bus);
+        const initialState = sm.getState();
+        addResult('StateManager', initialState === 'menu' ? 'pass' : 'fail',
+          `Initial state: ${initialState}`);
+      } catch (e) {
+        addResult('StateManager', 'fail', e.message);
+      }
+      
+      // Test 4: Config Loader
+      try {
+        const { loadConfig } = await import('./src/config.js');
+        const config = await loadConfig();
+        addResult('Config Loader', config ? 'pass' : 'fail',
+          config ? `Loaded config with canvas ${config.canvas.width}x${config.canvas.height}` : 'Failed to load');
+      } catch (e) {
+        addResult('Config Loader', 'fail', e.message);
+      }
+      
+      // Test 5: ScoreManager
+      try {
+        const { ScoreManager } = await import('./src/score-manager.js');
+        const { EventBus } = await import('./src/event-bus.js');
+        const bus = new EventBus();
+        const sm = new ScoreManager(bus);
+        sm.incrementScore();
+        const stats = sm.getStats();
+        addResult('ScoreManager', stats.current === 1 ? 'pass' : 'fail',
+          `Score: ${stats.current}, High: ${stats.high}`);
+      } catch (e) {
+        addResult('ScoreManager', 'fail', e.message);
+      }
+      
+      // Test 6: ParticleSystem
+      try {
+        const { ParticleSystem } = await import('./src/particle-system.js');
+        const ps = new ParticleSystem();
+        ps.emit(100, 100, 5);
+        addResult('ParticleSystem', ps.getCount() === 5 ? 'pass' : 'fail',
+          `Emitted ${ps.getCount()} particles`);
+      } catch (e) {
+        addResult('ParticleSystem', 'fail', e.message);
+      }
+      
+      // Test 7: CameraShake
+      try {
+        const { CameraShake } = await import('./src/camera-shake.js');
+        const shake = new CameraShake();
+        shake.shake(5, 200);
+        addResult('CameraShake', shake.isActive() ? 'pass' : 'fail',
+          shake.isActive() ? 'Shake active' : 'Shake not active');
+      } catch (e) {
+        addResult('CameraShake', 'fail', e.message);
+      }
+      
+      // Test 8: ScreenFlash
+      try {
+        const { ScreenFlash } = await import('./src/screen-flash.js');
+        const flash = new ScreenFlash();
+        flash.flash(200, '#FF0000', 0.5);
+        addResult('ScreenFlash', flash.isActive() ? 'pass' : 'fail',
+          flash.isActive() ? 'Flash active' : 'Flash not active');
+      } catch (e) {
+        addResult('ScreenFlash', 'fail', e.message);
+      }
+      
+      addResult('Test Complete', 'pass', 'All module tests completed');
+    }
+    
+    runTests();
+  </script>
+</body>
+</html>

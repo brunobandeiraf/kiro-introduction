@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Kiro - Retro Browser Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }
+    
+    #game-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    #game-canvas {
+      border: 4px solid #2d3748;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    
+    #game-info {
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    #game-info h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+    
+    #game-info p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    #loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffffff;
+      font-size: 24px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 850px) {
+      #game-canvas {
+        max-width: 95vw;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading Flappy Kiro...</div>
+  
+  <div id="game-container" class="hidden">
+    <div id="game-info">
+      <h1>FLAPPY KIRO</h1>
+      <p>Click or press SPACE to play</p>
+    </div>
+    
+    <canvas id="game-canvas" width="800" height="600"></canvas>
+  </div>
+  
+  <script type="module" src="src/main.js"></script>
+  
+  <script>
+    // Hide loading screen when game starts
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('game-container').classList.remove('hidden');
+      }, 500);
+    });
+  </script>
+</body>
+</html>

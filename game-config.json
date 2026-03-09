@@ -1,0 +1,36 @@
+{
+  "canvas": {
+    "width": 800,
+    "height": 600
+  },
+  "ghosty": {
+    "x": 100,
+    "width": 40,
+    "height": 40,
+    "radius": 20,
+    "jumpVelocity": -300,
+    "gravity": 800,
+    "maxFallSpeed": 600,
+    "rotationSpeed": 0.1,
+    "maxRotation": 0.785398
+  },
+  "pipes": {
+    "width": 80,
+    "speed": 120,
+    "gapSize": 140,
+    "spacing": 350,
+    "minHeight": 50,
+    "poolSize": 10
+  },
+  "colors": {
+    "background": "#87CEEB",
+    "pipe": "#228B22",
+    "pipeBorder": "#006400",
+    "text": "#FFFFFF",
+    "textShadow": "#000000"
+  },
+  "game": {
+    "fps": 60,
+    "scoreIncrement": 1
+  }
+}
